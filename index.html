@@ -10,6 +10,24 @@
   <body>
     <h1 id="winnerDisplay" class="winnerDisplay"></h1>
     <main>
+      <section>
+        <div class="score-select">
+          <label for="endScore">End Game At:</label>
+          <select id="endScore">
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+          </select>
+
+          <input
+            type="number"
+            id="customScore"
+            placeholder="Enter score"
+            class="hidden"
+          />
+        </div>
+      </section>
       <section class="player player--0 player--active">
         <h2 class="name" id="name--0">Player 1</h2>
         <p class="score" id="score--0">43</p>

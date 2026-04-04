@@ -1,5 +1,7 @@
 'use strict';
 
+let winningScore = null;
+
 // Selecting elements
 const player0El = document.querySelector('.player--0');
 const player1El = document.querySelector('.player--1');
@@ -34,6 +36,7 @@ const switchPlayer = function () {
 };
 
 btnRoll.addEventListener('click', function () {
+  winningScore = document.getElementById('endscore');
   if (playing) {
     //1. generate a random dice roll
     const dice = Math.trunc(Math.random() * 6) + 1;
@@ -63,7 +66,7 @@ btnHold.addEventListener('click', function () {
     document.getElementById(`score--${activePlayer}`).textContent =
       scores[activePlayer];
 
-    if (scores[activePlayer] >= 20) {
+    if (scores[activePlayer] >= winningScore) {
       //finish game
       playing = false;
       document
@@ -90,6 +93,7 @@ btnNew.addEventListener('click', function () {
   score0El.textContent = 0;
   score1El.textContent = 0;
   diceEl.classList.remove('hidden');
+  winningScore = document.getElementById('endscore');
 
   player0El.classList.remove('player--active');
   player1El.classList.remove('player--active');
