@@ -1,12 +1,6 @@
 'use strict';
 
-<<<<<<< HEAD
-let winningScore = null;
-
-// Selecting elements
-=======
 // ── Element refs ──────────────────────────────────────────────────────────────
->>>>>>> 3a8206c6f0e66e43edf4bb13f613fe03ee556a4e
 const player0El = document.querySelector('.player--0');
 const player1El = document.querySelector('.player--1');
 
@@ -34,58 +28,6 @@ const getWinScore = () => {
   return isNaN(v) || v < 10 ? 100 : Math.min(v, 999);
 };
 
-<<<<<<< HEAD
-btnRoll.addEventListener('click', function () {
-  winningScore = document.getElementById('endscore');
-  if (playing) {
-    //1. generate a random dice roll
-    const dice = Math.trunc(Math.random() * 6) + 1;
-
-    //2. Display the dice
-    diceEl.classList.remove('hidden');
-    diceEl.src = `dice-${dice}.png`;
-
-    //3. check for 1 and switch or add roll to score
-    if (dice !== 1) {
-      //add dice to current score and switch player
-      currentScore += dice;
-      document.getElementById(`current--${activePlayer}`).textContent =
-        currentScore;
-    } else {
-      // clear current score for the current player, then switch
-      switchPlayer();
-    }
-  }
-});
-
-//Not set yet
-btnHold.addEventListener('click', function () {
-  if (playing) {
-    scores[activePlayer] += currentScore;
-
-    document.getElementById(`score--${activePlayer}`).textContent =
-      scores[activePlayer];
-
-    if (scores[activePlayer] >= winningScore) {
-      //finish game
-      playing = false;
-      document
-        .querySelector(`.player--${activePlayer}`)
-        .classList.add('player--winner');
-      document
-        .querySelector(`.player--${activePlayer}`)
-        .classList.remove('player--active');
-      diceEl.classList.add('hidden');
-      document.querySelector('#winnerDisplay').textContent =
-        `Player ${activePlayer + 1} Wins!`;
-    } else {
-      switchPlayer();
-    }
-  }
-});
-
-btnNew.addEventListener('click', function () {
-=======
 const updateProgress = player => {
   const pct = Math.min((scores[player] / getWinScore()) * 100, 100);
   document.getElementById(`bar--${player}`).style.width = pct + '%';
@@ -94,7 +36,6 @@ const updateProgress = player => {
 
 // ── Init game ─────────────────────────────────────────────────────────────────
 const init = function () {
->>>>>>> 3a8206c6f0e66e43edf4bb13f613fe03ee556a4e
   scores = [0, 0];
   currentScore = 0;
   activePlayer = 0;
@@ -102,13 +43,8 @@ const init = function () {
 
   score0El.textContent = 0;
   score1El.textContent = 0;
-<<<<<<< HEAD
-  diceEl.classList.remove('hidden');
-  winningScore = document.getElementById('endscore');
-=======
   current0El.textContent = 0;
   current1El.textContent = 0;
->>>>>>> 3a8206c6f0e66e43edf4bb13f613fe03ee556a4e
 
   document.getElementById('bar--0').style.width = '0%';
   document.getElementById('bar--1').style.width = '0%';
